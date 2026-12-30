@@ -78,39 +78,104 @@ def languages(st, t):
     w, h = 410, 270
     rows = st["languages"][:6]
     b = [text(24, 34, "What I write", "h"), text(24, 54, "Code files I have committed, by language", "s")]
-    for i, (name, n) in enumerate(rows):
-        y = 84 + i * 30
-        L = max(3, 210 * n / rows[0][1])
-        b.append(text(24, y + 5, name, "s"))
-        b.append(f'<path d="M116 {y-6}h{L-3:.1f}q3 0 3 3v6q0 3 -3 3h-{L-3:.1f}z" fill="{t["blue"]}" '
-                 f'style="transform-origin:116px 0;animation:grow .9s {i*.08:.2f}s cubic-bezier(.2,.7,.2,1) backwards"/>')
-        b.append(text(116 + L + 8, y + 5, n, extra='font-size="13"'))
+    b += bars(rows, t, 116, 84, 30, 210)
     return svg(w, h, t, "Code files by language: " + ", ".join(f"{a} {n}" for a, n in rows), "\n".join(b))
 
 
-def hours(st, t):
-    w, h = 410, 270
-    v = st["hours"]
-    pks = [k for k, n in enumerate(v) if n == max(v)][:2]
-    name = lambda k: f"{k % 12 or 12} {'am' if k < 12 else 'pm'}"
-    busy = " and ".join(map(name, pks))
-    b = [text(24, 34, "When I commit", "h"),
-         text(24, 54, f"Commits by hour of day. Busiest at {busy}.", "s")]
-    y0, bw = 222, 15
-    for k, n in enumerate(v):
-        x = 25 + k * bw
-        H = 132 * n / max(v)
-        if n:
-            r = min(3, H)
-            b.append(f'<path d="M{x} {y0}v-{H-r:.1f}q0 -{r:.1f} {r:.1f} -{r:.1f}h{bw-2-2*r:.1f}q{r:.1f} 0 {r:.1f} {r:.1f}v{H-r:.1f}z" '
-                     f'fill="{t["gold"] if k in pks else t["blue"]}" '
-                     f'style="transform-origin:0 {y0}px;animation:rise .8s {k*.03:.2f}s cubic-bezier(.2,.7,.2,1) backwards"/>')
-        if k in pks:
-            b.append(text(x + 6.5, y0 - H - 7, n, "", "middle", 'font-size="13"'))
-    b.append(f'<path d="M24 {y0+.5}H386" stroke="{t["line"]}"/>')
-    for k in (0, 6, 12, 18):
-        b.append(text(25 + k * bw, y0 + 21, name(k), "s"))
-    return svg(w, h, t, f"Commits by hour of day, busiest at {busy}", "\n".join(b))
+def bars(rows, t, x, y, step, longest):
+    out = []
+    for i, (name, n) in enumerate(rows):
+        yy, L = y + i * step, max(4, longest * n / rows[0][1])
+        out.append(text(24, yy + 5, name, "s"))
+        out.append(f'<path d="M{x} {yy-6}h{L-3:.1f}q3 0 3 3v6q0 3 -3 3h-{L-3:.1f}z" fill="{t["blue"]}" '
+                   f'style="transform-origin:{x}px 0;animation:grow .9s {i*.08:.2f}s cubic-bezier(.2,.7,.2,1) backwards"/>')
+        out.append(text(x + L + 8, yy + 5, n, extra='font-size="13"'))
+    return out
+
+
+def hour_name(k):
+    return f"{k % 12 or 12} {'am' if k < 12 else 'pm'}"
+
+
+def punchcard(st, t):
+    grid, h = st["week_grid"], st["hours"]
+    top = max(map(max, grid))
+    busy = " and ".join(hour_name(k) for k in range(24) if h[k] == max(h))
+    b = [text(24, 34, "When I commit", "h"), text(24, 54, f"By weekday and hour. Busiest at {busy}.", "s")]
+    for d, row in enumerate(grid):
+        y = 76 + d * 21
+        b.append(text(24, y + 13, "Mon Tue Wed Thu Fri Sat Sun".split()[d], "s"))
+        for k, n in enumerate(row):
+            fill = f'fill="{t["blue"]}" opacity="{.25 + .75 * n / top:.2f}"' if n else f'fill="{t["line"]}" opacity=".35"'
+            b.append(f'<g class="c" style="animation-delay:{(d + k) * .025:.2f}s"><rect x="{58 + k * 13.7:.1f}" y="{y}" width="11.7" height="18" rx="2.5" {fill}/></g>')
+    b += [text(58 + k * 13.7, 243, hour_name(k), "s") for k in (0, 6, 12, 18)]
+    return svg(410, 270, t, f"Commits by weekday and hour, busiest at {busy}", "\n".join(b), ".c{animation:show .5s backwards}")
+
+
+def timeline(st, t):
+    rows = st["projects"][:9]
+    first = min(c[0][0] for _, c in rows)[:7]
+    last = max(c[-1][0] for _, c in rows)[:7]
+    months = [m for m, _ in st["months"] if first <= m <= last]
+    x0, x1, y0, step = 190, 740, 84, 27
+    w = (x1 - x0) / len(months)
+    h = y0 + step * len(rows) + 34
+    b = [text(28, 34, "Where the commits went", "h"),
+         text(28, 54, "One dot per day, sized by how many commits I made that day", "s")]
+    foot = y0 + step * len(rows) - 6
+    for i, m in enumerate(months):
+        b.append(f'<path d="M{x0+i*w:.1f} {y0-14}V{foot}" stroke="{t["line"]}" opacity=".6"/>')
+        b.append(text(x0 + (i + .5) * w, foot + 20, MONTHS[int(m[5:]) - 1], "s", "middle"))
+    peak = max(n for _, c in rows for _, n in c)
+    for r, (name, days) in enumerate(rows):
+        y = y0 + r * step
+        X = lambda d: x0 + w * (months.index(d[:7]) + (int(d[8:]) - .5) / 31)
+        b.append(text(28, y + 4, name, extra='font-size="13"'))
+        b.append(f'<path d="M{X(days[0][0]):.1f} {y}H{X(days[-1][0]):.1f}" stroke="{t["blue"]}" stroke-width="2" opacity=".35"/>')
+        for d, n in days:
+            b.append(f'<circle class="d" cx="{X(d):.1f}" cy="{y}" r="{3 + 7 * math.sqrt(n / peak):.1f}" fill="{t["blue"]}" fill-opacity=".8" '
+                     f'stroke="{t["card"]}" style="animation-delay:{(X(d) - x0) / (x1 - x0) * 1.6:.2f}s"/>')
+        b.append(text(796, y + 4, sum(n for _, n in days), "", "end", 'font-size="13" font-weight="600"'))
+    label = "Commits per project: " + ", ".join(f"{n} {sum(k for _, k in c)}" for n, c in rows)
+    return svg(824, h, t, label, "\n".join(b), ".d{animation:show .5s backwards}")
+
+
+def vocabulary(st, t):
+    rows = st["words"][:5]
+    b = [text(24, 34, "What my commits say", "h"), text(24, 54, "Most common first word of a commit message", "s")]
+    return svg(410, 236, t, "Most common first words: " + ", ".join(f"{a} {n}" for a, n in rows),
+               "\n".join(b + bars(rows, t, 90, 86, 30, 236)))
+
+
+def records(st, t):
+    day, n = st["busiest_day"]
+    night = sum(st["hours"][k] for k in (22, 23, 0, 1, 2, 3)) / st["commits"]
+    facts = [(f"{st['longest_streak']} days", "longest streak"),
+             (f"{n} commits", f"on {MONTHS[int(day[5:7]) - 1]} {int(day[8:])}, my busiest day"),
+             (f"{night:.0%}", "made from 10 pm to 4 am"),
+             (len(st["languages"]), "languages in public code")]
+    b = [text(24, 34, "Records", "h")]
+    for i, (big, small_) in enumerate(facts):
+        x, y = 24 + (i % 2) * 180, 92 + (i // 2) * 84
+        b.append(text(x, y, big, extra='font-size="28" font-weight="700" letter-spacing="-.5"'))
+        b.append(text(x, y + 22, small_, "s"))
+    return svg(410, 236, t, "; ".join(f"{a} {c}" for a, c in facts), "\n".join(b))
+
+
+ICONS = {
+    "linkedin": ("LinkedIn", 112, '<rect x="13" y="11" width="16" height="16" rx="3" fill="{blue}"/><path d="M17 18v6M17 15v.5M21 24v-6M21 21q0-3 2.5-3t2.500 3v3" stroke="{card}" stroke-width="1.8" fill="none"/>'),
+    "email": ("Email", 94, '<rect x="13" y="13" width="17" height="12.500" rx="2.500" fill="none" stroke="{blue}" stroke-width="1.8"/><path d="M14 15l7.500 5.500L29 15" fill="none" stroke="{blue}" stroke-width="1.8"/>'),
+    "medlabel": ("Try MedLabel", 140, '<g transform="rotate(-45 21 19)"><rect x="12" y="14.500" width="18" height="9" rx="4.500" fill="none" stroke="{blue}" stroke-width="1.8"/><path d="M21 14.500h4.500a4.500 4.500 0 0 1 0 9H21z" fill="{blue}"/></g>'),
+    "scouter": ("Try Setter Scouter", 176, '<circle cx="21" cy="19" r="8" fill="none" stroke="{blue}" stroke-width="1.8"/><path d="M21 11q-4 7 0 16M13.500 17q8-2 15 3.500M27 13.500q-5 1-8 6" fill="none" stroke="{blue}" stroke-width="1.5"/>'),
+    "swarm": ("Try the particle swarm", 202, '<g fill="{blue}"><circle cx="16" cy="23" r="2.500"/><circle cx="21" cy="16" r="2.500"/><circle cx="27" cy="21" r="2.500"/></g><circle cx="28" cy="13" r="2.500" fill="{gold}"/>'),
+}
+
+
+def button(name, t):
+    word, w, icon = ICONS[name]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="38" viewBox="0 0 {w} 38" role="img" aria-label="{word}">'
+            f'<rect x=".75" y=".75" width="{w-1.5}" height="36.500" rx="18.250" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.5"/>'
+            f'{icon.format(**t)}<text x="38" y="24" font-family="{FONT}" font-size="14" font-weight="600" fill="{t["ink"]}">{word}</text></svg>\n')
 
 
 # --- project cards. Each drawing shows what the project does. -----------------
@@ -219,6 +284,8 @@ CARDS = [
 ]
 
 SMALL = [
+    ("transport", "Reliable transport", ["A sliding window protocol in C that delivers", "messages intact over a lossy network."]),
+    ("router", "Internet router", ["Forwards IP packets in C, with ARP,", "ICMP and longest-prefix matching."]),
     ("idx", "IDX real estate NLP", ["Early work on making property listings", "searchable in plain language."]),
     ("swarm", "Active matter", ["300 simulated light-powered particles that", "find each other and move as a flock."]),
     ("nachos", "Nachos VM", ["Virtual memory for a teaching OS, with lazy", "page allocation and swapping."]),
@@ -271,8 +338,11 @@ def hero(t):
 def main():
     st = json.loads((OUT / "stats.json").read_text())
     for mode, t in THEMES.items():
-        for name, fn in (("activity", activity), ("languages", languages), ("hours", hours)):
+        for name, fn in (("activity", activity), ("languages", languages), ("punchcard", punchcard),
+                         ("timeline", timeline), ("vocabulary", vocabulary), ("records", records)):
             (OUT / f"{name}-{mode}.svg").write_text(fn(st, t))
+        for name in ICONS:
+            (OUT / f"button-{name}-{mode}.svg").write_text(button(name, t))
         for slug, *rest in CARDS:
             (OUT / f"card-{slug}-{mode}.svg").write_text(card(*rest, t))
         for slug, *rest in SMALL:

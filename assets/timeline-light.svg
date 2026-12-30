@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="824" height="361" viewBox="0 0 824 361" role="img" aria-label="Commits per project: MedLabel 56, SOMA 55, Volleyball scouting 42, WatchTower 22, Threshold 18, TalentLens 13, CSforEach site 8, IDX real estate NLP 7, VUS reclassification 7">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#1f2328}
+.s{fill:#59636e;font-size:13px}.h{font-size:15px;font-weight:600}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes show{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}}
+.d{animation:show .5s backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="823" height="360" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="28" y="34" class="h" >Where the commits went</text>
+<text x="28" y="54" class="s" >One dot per day, sized by how many commits I made that day</text>
+<path d="M190.0 70V321" stroke="#d1d9e0" opacity=".6"/>
+<text x="224.375" y="341" class="s" text-anchor="middle" >Feb</text>
+<path d="M258.8 70V321" stroke="#d1d9e0" opacity=".6"/>
+<text x="293.125" y="341" class="s" text-anchor="middle" >Mar</text>
+<path d="M327.5 70V321" stroke="#d1d9e0" opacity=".6"/>
+<text x="361.875" y="341" class="s" text-anchor="middle" >Apr</text>
+<path d="M396.2 70V321" stroke="#d1d9e0" opacity=".6"/>
+<text x="430.625" y="341" class="s" text-anchor="middle" >May</text>
+<path d="M465.0 70V321" stroke="#d1d9e0" opacity=".6"/>
+<text x="499.375" y="341" class="s" text-anchor="middle" >Jun</text>
+<path d="M533.8 70V321" stroke="#d1d9e0" opacity=".6"/>
+<text x="568.125" y="341" class="s" text-anchor="middle" >Jul</text>
+<path d="M602.5 70V321" stroke="#d1d9e0" opacity=".6"/>
+<text x="636.875" y="341" class="s" text-anchor="middle" >Aug</text>
+<path d="M671.2 70V321" stroke="#d1d9e0" opacity=".6"/>
+<text x="705.625" y="341" class="s" text-anchor="middle" >Sep</text>
+<text x="28" y="88" class="" font-size="13">MedLabel</text>
+<path d="M326.4 84H470.5" stroke="#00629b" stroke-width="2" opacity=".35"/>
+<circle class="d" cx="326.4" cy="84" r="5.1" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.40s"/>
+<circle class="d" cx="386.3" cy="84" r="4.7" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.57s"/>
+<circle class="d" cx="466.1" cy="84" r="10.0" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.80s"/>
+<circle class="d" cx="468.3" cy="84" r="7.9" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.81s"/>
+<circle class="d" cx="470.5" cy="84" r="4.7" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.82s"/>
+<text x="796" y="88" class="" text-anchor="end" font-size="13" font-weight="600">56</text>
+<text x="28" y="115" class="" font-size="13">SOMA</text>
+<path d="M461.7 111H463.9" stroke="#00629b" stroke-width="2" opacity=".35"/>
+<circle class="d" cx="461.7" cy="111" r="9.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.79s"/>
+<circle class="d" cx="463.9" cy="111" r="9.6" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.80s"/>
+<text x="796" y="115" class="" text-anchor="end" font-size="13" font-weight="600">55</text>
+<text x="28" y="142" class="" font-size="13">Volleyball scouting</text>
+<path d="M275.4 138H483.9" stroke="#00629b" stroke-width="2" opacity=".35"/>
+<circle class="d" cx="275.4" cy="138" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.25s"/>
+<circle class="d" cx="348.6" cy="138" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.46s"/>
+<circle class="d" cx="437.3" cy="138" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.72s"/>
+<circle class="d" cx="450.6" cy="138" r="7.4" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.76s"/>
+<circle class="d" cx="452.8" cy="138" r="8.8" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.76s"/>
+<circle class="d" cx="483.9" cy="138" r="5.1" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.85s"/>
+<text x="796" y="142" class="" text-anchor="end" font-size="13" font-weight="600">42</text>
+<text x="28" y="169" class="" font-size="13">WatchTower</text>
+<path d="M421.8 165H483.9" stroke="#00629b" stroke-width="2" opacity=".35"/>
+<circle class="d" cx="421.8" cy="165" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.67s"/>
+<circle class="d" cx="448.4" cy="165" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.75s"/>
+<circle class="d" cx="457.2" cy="165" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.78s"/>
+<circle class="d" cx="461.7" cy="165" r="5.4" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.79s"/>
+<circle class="d" cx="475.0" cy="165" r="6.0" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.83s"/>
+<circle class="d" cx="479.4" cy="165" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.84s"/>
+<circle class="d" cx="483.9" cy="165" r="6.4" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.85s"/>
+<text x="796" y="169" class="" text-anchor="end" font-size="13" font-weight="600">22</text>
+<text x="28" y="196" class="" font-size="13">Threshold</text>
+<path d="M366.3 192H381.8" stroke="#00629b" stroke-width="2" opacity=".35"/>
+<circle class="d" cx="366.3" cy="192" r="6.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.51s"/>
+<circle class="d" cx="368.5" cy="192" r="6.9" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.52s"/>
+<circle class="d" cx="381.8" cy="192" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.56s"/>
+<text x="796" y="196" class="" text-anchor="end" font-size="13" font-weight="600">18</text>
+<text x="28" y="223" class="" font-size="13">TalentLens</text>
+<path d="M215.5 219H353.0" stroke="#00629b" stroke-width="2" opacity=".35"/>
+<circle class="d" cx="215.5" cy="219" r="4.7" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.07s"/>
+<circle class="d" cx="248.8" cy="219" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.17s"/>
+<circle class="d" cx="251.0" cy="219" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.18s"/>
+<circle class="d" cx="268.7" cy="219" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.23s"/>
+<circle class="d" cx="277.6" cy="219" r="5.1" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.25s"/>
+<circle class="d" cx="279.8" cy="219" r="4.7" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.26s"/>
+<circle class="d" cx="282.0" cy="219" r="4.7" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.27s"/>
+<circle class="d" cx="353.0" cy="219" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.47s"/>
+<text x="796" y="223" class="" text-anchor="end" font-size="13" font-weight="600">13</text>
+<text x="28" y="250" class="" font-size="13">CSforEach site</text>
+<path d="M193.3 246H237.7" stroke="#00629b" stroke-width="2" opacity=".35"/>
+<circle class="d" cx="193.3" cy="246" r="5.4" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.01s"/>
+<circle class="d" cx="222.2" cy="246" r="4.2" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.09s"/>
+<circle class="d" cx="237.7" cy="246" r="5.1" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:0.14s"/>
+<text x="796" y="250" class="" text-anchor="end" font-size="13" font-weight="600">8</text>
+<text x="28" y="277" class="" font-size="13">IDX real estate NLP</text>
+<path d="M718.9 273H721.1" stroke="#00629b" stroke-width="2" opacity=".35"/>
+<circle class="d" cx="718.9" cy="273" r="5.1" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:1.54s"/>
+<circle class="d" cx="721.1" cy="273" r="5.4" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:1.55s"/>
+<text x="796" y="277" class="" text-anchor="end" font-size="13" font-weight="600">7</text>
+<text x="28" y="304" class="" font-size="13">VUS reclassification</text>
+<path d="M663.5 300H665.7" stroke="#00629b" stroke-width="2" opacity=".35"/>
+<circle class="d" cx="663.5" cy="300" r="5.7" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:1.38s"/>
+<circle class="d" cx="665.7" cy="300" r="4.7" fill="#00629b" fill-opacity=".8" stroke="#ffffff" style="animation-delay:1.38s"/>
+<text x="796" y="304" class="" text-anchor="end" font-size="13" font-weight="600">7</text>
+</svg>

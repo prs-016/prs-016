@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="94" viewBox="0 0 410 94" role="img" aria-label="Reliable transport: A sliding window protocol in C that delivers messages intact over a lossy network.">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#1f2328}
+.s{fill:#59636e;font-size:13px}.h{font-size:15px;font-weight:600}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes show{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="409" height="93" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="20" y="20" width="3" height="54" rx="1.5" fill="#00629b"/>
+<text x="36" y="33" class="h" >Reliable transport</text>
+<text x="36" y="53" class="s" >A sliding window protocol in C that delivers</text>
+<text x="36" y="71" class="s" >messages intact over a lossy network.</text>
+</svg>

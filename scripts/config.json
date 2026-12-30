@@ -1,6 +1,10 @@
 {
   "login": "prs-016",
-  "author_names": ["prs016", "prs-016", "Prakhar Shah"],
+  "author_names": [
+    "prs016",
+    "prs-016",
+    "Prakhar Shah"
+  ],
   "team_repos": [
     "dkanodia/SOMA",
     "cse110-sp26-group10/WatchTower",
@@ -10,5 +14,41 @@
     "CS-foreach/csforeach-website",
     "JasonLiu134/catalyst-prototype",
     "rocketproplab/phx-ground-station"
-  ]
+  ],
+  "projects": {
+    "MedLabel": [
+      "prs-016/MedLabel"
+    ],
+    "SOMA": [
+      "dkanodia/SOMA"
+    ],
+    "Volleyball scouting": [
+      "prs-016/FSBO-predictibility-score",
+      "prs-016/WVB-heatmap-project"
+    ],
+    "WatchTower": [
+      "cse110-sp26-group10/WatchTower"
+    ],
+    "Threshold": [
+      "prs-016/CodeBLUE"
+    ],
+    "TalentLens": [
+      "anirudh9280/TalentLens_Public"
+    ],
+    "CSforEach site": [
+      "CS-foreach/csforeach-website"
+    ],
+    "VUS reclassification": [
+      "prs-016/Persistent-Systems-VUS-RECLASSIFICATION"
+    ],
+    "IDX real estate NLP": [
+      "prs-016/IDX-Exchange-NLP"
+    ],
+    "Active matter": [
+      "prs-016/active-matter-microbialspacesims"
+    ],
+    "Heat Check": [
+      "prs-016/Heat_Check_ECLIPSE"
+    ]
+  }
 }

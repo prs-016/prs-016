@@ -28,6 +28,11 @@ LANGS = {
     ".css": "CSS", ".c": "C / C++", ".h": "C / C++", ".cpp": "C / C++", ".hpp": "C / C++",
     ".sql": "SQL", ".sh": "Shell", ".rs": "Rust", ".go": "Go", ".java": "Java", ".r": "R",
 }
+# First words of commit messages, folded so "Added" and "adds" count as "add".
+VERBS = {"added": "add", "adding": "add", "adds": "add", "updated": "update", "updatd": "update",
+         "updates": "update", "fixed": "fix", "fixes": "fix", "changed": "change", "changes": "change",
+         "removed": "remove", "finished": "finish", "created": "create", "made": "make", "closes": "close",
+         "closed": "close", "modified": "modify", "cleaned": "clean", "merged": "merge"}
 SKIP = re.compile(r"(^|/)(node_modules|cdk\.out|dist|build|venv|\.venv|vendor|site-packages|__pycache__|\.next)/|\.min\.")
 
 
@@ -61,16 +66,16 @@ def clone(repos, dest):
 def read_log(path):
     out = subprocess.run(
         ["git", "-C", str(path), "log", "HEAD", "--no-merges", "--no-renames", "--name-only",
-         "--date=iso-strict", "--format=%x01%H%x02%an%x02%ad"],
+         "--date=iso-strict", "--format=%x01%H%x02%an%x02%ad%x02%s"],
         capture_output=True, text=True, errors="replace").stdout
     for chunk in out.split("\x01")[1:]:
         head, _, files = chunk.partition("\n")
-        sha, name, date = head.split("\x02")
+        sha, name, date, subject = head.split("\x02", 3)
         if name in CFG["author_names"]:
             when = dt.datetime.fromisoformat(date)
             if not when.utcoffset():      # made on a cloud machine set to UTC
                 when = when.astimezone(HOME)
-            yield sha, when, [f for f in files.split("\n") if f]
+            yield sha, when, subject, [f for f in files.split("\n") if f]
 
 
 def main():
@@ -83,14 +88,23 @@ def main():
         clone(owned_repos() + CFG["team_repos"], base)
 
     seen, hours, months = set(), [0] * 24, collections.Counter()
-    files, repos, days = set(), set(), set()
+    files, repos, days = set(), set(), collections.Counter()
+    grid = [[0] * 24 for _ in range(7)]
+    words, project_days = collections.Counter(), collections.defaultdict(collections.Counter)
+    project_of = {r.replace("/", "@"): name for name, rs in CFG["projects"].items() for r in rs}
     for d in sorted(base.iterdir()):
-        for sha, when, touched in read_log(d):
+        for sha, when, subject, touched in read_log(d):
             if sha in seen:
                 continue
             seen.add(sha)
             repos.add(d.name)
-            days.add(when.date())
+            days[when.date()] += 1
+            grid[when.weekday()][when.hour] += 1
+            word = re.match(r"[a-z]+", re.sub(r"^(commit-\w+|docs|feat|chore|test|style):\s*", "", subject.lower()))
+            if word and word[0] != "initial":      # GitHub writes "Initial commit" by itself
+                words[VERBS.get(word[0], word[0])] += 1
+            if d.name in project_of:
+                project_days[project_of[d.name]][when.date().isoformat()] += 1
             hours[when.hour] += 1
             months[when.strftime("%Y-%m")] += 1
             for f in touched:
@@ -98,6 +112,12 @@ def main():
                 if lang and not SKIP.search(f):
                     files.add((d.name, f, lang))
     langs = collections.Counter(l for _, _, l in files)
+    streak = best = 0
+    for day in sorted(days):
+        streak = streak + 1 if day - dt.timedelta(days=1) in days else 1
+        best = max(best, streak)
+    busiest = max(days, key=days.get)
+    projects = sorted(project_days.items(), key=lambda kv: -sum(kv[1].values()))
     y, m = map(int, min(months).split("-"))
     today, series = dt.date.today(), []
     while (y, m) <= (today.year, today.month):
@@ -106,6 +126,9 @@ def main():
     (ROOT / "assets/stats.json").write_text(json.dumps({
         "commits": len(seen), "repos": len(repos), "active_days": len(days),
         "months": series, "hours": hours, "languages": langs.most_common(),
+        "week_grid": grid, "words": words.most_common(6), "longest_streak": best,
+        "busiest_day": [busiest.isoformat(), days[busiest]],
+        "projects": [[name, sorted(c.items())] for name, c in projects],
     }, indent=1) + "\n")
 
 

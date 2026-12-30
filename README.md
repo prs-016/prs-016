@@ -4,7 +4,11 @@
   <img src="assets/header-light.svg" width="824" alt="Prakhar Shah. Computer science and biochemistry at UC San Diego.">
 </picture>
 
-[LinkedIn](https://www.linkedin.com/in/prakhar-shah-842b48293) &nbsp;·&nbsp; [MedLabel live](https://medlabel.streamlit.app) &nbsp;·&nbsp; [Setter Scouter live](https://triton-vb-scouting.vercel.app) &nbsp;·&nbsp; [Particle swarm live](https://prs-016.github.io/active-matter-microbialspacesims)
+<a href="https://www.linkedin.com/in/prakhar-shah-842b48293"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-linkedin-dark.svg"><img src="assets/button-linkedin-light.svg" alt="LinkedIn"></picture></a>
+<a href="mailto:prs016@ucsd.edu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-email-dark.svg"><img src="assets/button-email-light.svg" alt="Email"></picture></a>
+<a href="https://medlabel.streamlit.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-medlabel-dark.svg"><img src="assets/button-medlabel-light.svg" alt="Try MedLabel"></picture></a>
+<a href="https://triton-vb-scouting.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-scouter-dark.svg"><img src="assets/button-scouter-light.svg" alt="Try Setter Scouter"></picture></a>
+<a href="https://prs-016.github.io/active-matter-microbialspacesims"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-swarm-dark.svg"><img src="assets/button-swarm-light.svg" alt="Try the particle swarm"></picture></a>
 </div>
 
 ### About me
@@ -36,6 +40,8 @@ I work on retrieval and agents with the Data Science Student Society, and on spo
 ### Also built
 
 <div align="center">
+<a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-transport-dark.svg"><img src="assets/card-transport-light.svg" width="410" alt="Reliable transport: a sliding window protocol in C for lossy networks"></picture></a>
+<a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-router-dark.svg"><img src="assets/card-router-light.svg" width="410" alt="Internet router: forwards IP packets in C, with ARP, ICMP and longest-prefix matching"></picture></a>
 <a href="https://github.com/prs-016/IDX-Exchange-NLP"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-idx-dark.svg"><img src="assets/card-idx-light.svg" width="410" alt="IDX real estate NLP: making property listings searchable in plain language"></picture></a>
 <a href="https://github.com/prs-016/active-matter-microbialspacesims"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-swarm-dark.svg"><img src="assets/card-swarm-light.svg" width="410" alt="Active matter: 300 simulated light-powered particles that flock"></picture></a>
 <a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-nachos-dark.svg"><img src="assets/card-nachos-light.svg" width="410" alt="Nachos VM: virtual memory for a teaching OS, with lazy page allocation and swapping"></picture></a>
@@ -48,8 +54,11 @@ I work on retrieval and agents with the Data Science Student Society, and on spo
 
 <div align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" width="824" alt="Running total of public commits by month"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg"><img src="assets/timeline-light.svg" width="824" alt="Commits per project over time"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" width="410" alt="Code files committed, by language"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hours-dark.svg"><img src="assets/hours-light.svg" width="410" alt="Commits by hour of day"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/punchcard-dark.svg"><img src="assets/punchcard-light.svg" width="410" alt="Commits by weekday and hour"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/vocabulary-dark.svg"><img src="assets/vocabulary-light.svg" width="410" alt="Most common first words in commit messages"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/records-dark.svg"><img src="assets/records-light.svg" width="410" alt="Longest streak, busiest day and late-night share"></picture>
 </div>
 
 <sub>Counted from the git history of my public repositories and a few team ones, and redrawn every day by [a small script](scripts/collect.py). Private work isn't in here.</sub>
