@@ -34,7 +34,7 @@ MedLabel, SOMA and Threshold were team projects. Threshold took 2nd place in the
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hours-dark.svg"><img src="assets/hours-light.svg" width="410" alt="Commits by hour of day"></picture>
 </div>
 
-<sub>Counted from the git history of my public repositories and a few team ones, and redrawn every Monday by [a small script](scripts/collect.py). Private work isn't in here.</sub>
+<sub>Counted from the git history of my public repositories and a few team ones, and redrawn every day by [a small script](scripts/collect.py). Private work isn't in here.</sub>
 
 ### What I reach for
 
