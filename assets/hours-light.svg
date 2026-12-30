@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="270" viewBox="0 0 410 270" role="img" aria-label="Commits by hour of day, busiest at 1 am and 2 pm">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#1f2328}
+.s{fill:#59636e;font-size:13px}.h{font-size:15px;font-weight:600}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes show{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="409" height="269" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="24" y="34" class="h" >When I commit</text>
+<text x="24" y="54" class="s" >Commits by hour of day. Busiest at 1 am and 2 pm.</text>
+<path d="M25 222v-98.5q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v98.5z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.00s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M40 222v-129.0q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v129.0z" fill="#b07d00" style="transform-origin:0 222px;animation:rise .8s 0.03s cubic-bezier(.2,.7,.2,1) backwards"/>
+<text x="46.5" y="83" class="" text-anchor="middle" font-size="13">26</text>
+<path d="M55 222v-98.5q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v98.5z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.06s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M70 222v-42.7q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v42.7z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.09s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M85 222v-83.3q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v83.3z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.12s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M100 222v-47.8q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v47.8z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.15s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M115 222v-12.2q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v12.2z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.18s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M130 222v-17.3q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v17.3z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.21s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M145 222v-22.4q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v22.4z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.24s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M160 222v-37.6q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v37.6z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.27s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M175 222v-37.6q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v37.6z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.30s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M190 222v-88.4q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v88.4z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.33s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M205 222v-83.3q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v83.3z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.36s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M220 222v-63.0q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v63.0z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.39s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M235 222v-129.0q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v129.0z" fill="#b07d00" style="transform-origin:0 222px;animation:rise .8s 0.42s cubic-bezier(.2,.7,.2,1) backwards"/>
+<text x="241.5" y="83" class="" text-anchor="middle" font-size="13">26</text>
+<path d="M250 222v-83.3q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v83.3z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.45s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M265 222v-108.7q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v108.7z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.48s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M280 222v-93.5q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v93.5z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.51s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M295 222v-83.3q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v83.3z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.54s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M310 222v-37.6q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v37.6z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.57s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M325 222v-108.7q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v108.7z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.60s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M340 222v-103.6q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v103.6z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.63s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M355 222v-57.9q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v57.9z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.66s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M370 222v-47.8q0 -3.0 3.0 -3.0h7.0q3.0 0 3.0 3.0v47.8z" fill="#00629b" style="transform-origin:0 222px;animation:rise .8s 0.69s cubic-bezier(.2,.7,.2,1) backwards"/>
+<path d="M24 222.5H386" stroke="#d1d9e0"/>
+<text x="25" y="243" class="s" >12 am</text>
+<text x="115" y="243" class="s" >6 am</text>
+<text x="205" y="243" class="s" >12 pm</text>
+<text x="295" y="243" class="s" >6 pm</text>
+</svg>

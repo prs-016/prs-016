@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="154" viewBox="0 0 410 154" role="img" aria-label="Threshold: Reads ocean data and counts down to the point where a climate crisis gets hard to undo.">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#f0f6fc}
+.s{fill:#9198a1;font-size:13px}.h{font-size:15px;font-weight:600}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes show{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes warm{from{stroke-dashoffset:1}30%,to{stroke-dashoffset:0}}.warm{stroke-dasharray:1;animation:warm 6s ease-in-out infinite}@keyframes hit{0%,25%{transform:scale(0)}30%{transform:scale(1.6)}36%,to{transform:scale(1)}}.hit{transform-origin:371px 62px;animation:hit 6s infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="409" height="153" rx="10" fill="#0d1117" stroke="#3d444d"/>
+<text x="22" y="38" class="" font-size="17" font-weight="650">Threshold</text>
+<text x="22" y="62" class="s" >Reads ocean data and counts down</text>
+<text x="22" y="81" class="s" >to the point where a climate</text>
+<text x="22" y="100" class="s" >crisis gets hard to undo.</text>
+<text x="22" y="132" class="" font-size="12" style="fill:#4b9fd5" font-weight="600">PyTorch, Snowflake, Next.js</text><path d="M290 62H394" stroke="#ffcd00" stroke-width="2" stroke-dasharray="5 4"/><path class="warm" pathLength="1" d="M290 116C304 108 308 118 320 106S338 104 346 88S364 70 394 36" fill="none" stroke="#4b9fd5" stroke-width="3" stroke-linecap="round"/><circle class="hit" cx="371" cy="62" r="6" fill="#ffcd00"/>
+</svg>
