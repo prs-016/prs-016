@@ -16,15 +16,33 @@ I work on retrieval and agents with the Data Science Student Society, and on spo
 ### Things I've built
 
 <div align="center">
+<a href="https://github.com/prs-016/indicatorlab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-indicatorlab-dark.svg"><img src="assets/card-indicatorlab-light.svg" width="824" alt="IndicatorLab: tests whether online attention to a stock means anything. Open source"></picture></a>
 <a href="https://github.com/prs-016/MedLabel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-medlabel-dark.svg"><img src="assets/card-medlabel-light.svg" width="410" alt="MedLabel: photograph a medicine label and get plain-English answers cited to FDA label data"></picture></a>
+<a href="https://github.com/prs-016/CodeBLUE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-threshold-dark.svg"><img src="assets/card-threshold-light.svg" width="410" alt="Threshold: counts down to climate tipping points from ocean data. 2nd in AI/ML at DataHacks 2026"></picture></a>
 <a href="https://github.com/dkanodia/SOMA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-soma-dark.svg"><img src="assets/card-soma-light.svg" width="410" alt="SOMA: a reinforcement learning agent that defends a simulated network with honeypots"></picture></a>
 <a href="https://github.com/prs-016/Persistent-Systems-VUS-RECLASSIFICATION"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-vus-dark.svg"><img src="assets/card-vus-light.svg" width="410" alt="VUS reclassification: forecasts which uncertain gene variants will be reclassified"></picture></a>
-<a href="https://github.com/prs-016/CodeBLUE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-threshold-dark.svg"><img src="assets/card-threshold-light.svg" width="410" alt="Threshold: counts down to climate tipping points from ocean data"></picture></a>
-<a href="https://github.com/prs-016/WVB-heatmap-project"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-volleyball-dark.svg"><img src="assets/card-volleyball-light.svg" width="410" alt="Setter Scouter: every set by UCSD's setter on one court map"></picture></a>
-<a href="https://github.com/prs-016/active-matter-microbialspacesims"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-swarm-dark.svg"><img src="assets/card-swarm-light.svg" width="410" alt="Active matter: a simulation of 300 light-powered particles that flock"></picture></a>
+<a href="https://github.com/prs-016/FSBO-predictibility-score"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-volleyball-dark.svg"><img src="assets/card-volleyball-light.svg" width="410" alt="Volleyball scouting: predicts the next attack and maps every set to its clip"></picture></a>
+<a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-portal-dark.svg"><img src="assets/card-portal-light.svg" width="410" alt="Transfer portal: a dashboard for finding and comparing volleyball players in the NCAA transfer portal"></picture></a>
+<a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-daedalus-dark.svg"><img src="assets/card-daedalus-light.svg" width="410" alt="Daedalus: avionics and firmware for a student rocket that launched in the California desert"></picture></a>
+<a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-talentlens-dark.svg"><img src="assets/card-talentlens-light.svg" width="410" alt="TalentLens: searches resumes and reranks them against a job"></picture></a>
 </div>
 
-MedLabel, SOMA and Threshold were team projects. Threshold took 2nd place in the AI/ML track at DataHacks 2026.
+### Open source
+
+[IndicatorLab](https://github.com/prs-016/indicatorlab) is built in public, and I run it: planning, coordination and technical direction. Our NIFTY 100 benchmark was [merged into Vibe-Trading](https://github.com/HKUDS/Vibe-Trading/pull/2352), so anyone using that project can test a strategy against India's biggest stocks.
+
+[Threshold](https://github.com/prs-016/CodeBLUE) and [VUS reclassification](https://github.com/prs-016/Persistent-Systems-VUS-RECLASSIFICATION) are MIT licensed. The code for [MedLabel](https://github.com/prs-016/MedLabel), [SOMA](https://github.com/dkanodia/SOMA) and the volleyball tools ([attack predictor](https://github.com/prs-016/FSBO-predictibility-score), [setter map](https://github.com/prs-016/WVB-heatmap-project)) is public too.
+
+### Also built
+
+<div align="center">
+<a href="https://github.com/prs-016/IDX-Exchange-NLP"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-idx-dark.svg"><img src="assets/card-idx-light.svg" width="410" alt="IDX real estate NLP: making property listings searchable in plain language"></picture></a>
+<a href="https://github.com/prs-016/active-matter-microbialspacesims"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-swarm-dark.svg"><img src="assets/card-swarm-light.svg" width="410" alt="Active matter: 300 simulated light-powered particles that flock"></picture></a>
+<a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-nachos-dark.svg"><img src="assets/card-nachos-light.svg" width="410" alt="Nachos VM: virtual memory for a teaching OS, with lazy page allocation and swapping"></picture></a>
+<a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-malloc-dark.svg"><img src="assets/card-malloc-light.svg" width="410" alt="malloc allocator: best-fit malloc and free in C"></picture></a>
+<a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pish-dark.svg"><img src="assets/card-pish-light.svg" width="410" alt="pish shell: a small UNIX shell built on fork, execvp and wait"></picture></a>
+<a href="https://github.com/cse110-sp26-group10/WatchTower"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-watchtower-dark.svg"><img src="assets/card-watchtower-light.svg" width="410" alt="WatchTower: a dashboard that tracks errors, slowdowns and unhappy users"></picture></a>
+</div>
 
 ### The numbers
 

@@ -167,31 +167,69 @@ def art_dna(t):
     return "".join(o), css
 
 
-def art_janus(t):
-    rnd = random.Random(11)
-    o = []
-    for i in range(13):
-        x, y = 296 + (i % 5) * 21 + rnd.uniform(-5, 5), 44 + (i // 5) * 30 + rnd.uniform(-6, 6)
-        ang = -28 + rnd.uniform(-16, 16)
-        o.append(f'<g class="j" style="animation-delay:{-rnd.uniform(0,4):.2f}s"><g transform="translate({x:.0f} {y:.0f}) rotate({ang:.0f})">'
-                 f'<path d="M0 -7A7 7 0 0 0 0 7z" fill="{t["gold"]}"/><path d="M0 -7A7 7 0 0 1 0 7z" fill="{t["blue"]}"/></g></g>')
-    return "".join(o), "@keyframes j{50%{transform:translate(9px,-6px)}}.j{animation:j 4s ease-in-out infinite}"
+def art_portal(t):
+    dots = ""
+    for i, (y0, y1) in enumerate(((52, 96), (66, 58), (80, 112), (94, 74), (108, 90))):
+        dots += (f'<path d="M306 {y0}C338 {y0} 346 {y1} 378 {y1}" fill="none" stroke="{t["blue"]}" stroke-width="1.5" opacity=".35"/>'
+                 f'<circle class="mv" r="5" fill="{t["gold"] if i == 1 else t["blue"]}" '
+                 f'style="offset-path:path(\'M306 {y0}C338 {y0} 346 {y1} 378 {y1}\');animation-delay:{i*.35:.2f}s"/>')
+    ends = "".join(f'<rect x="{x}" y="38" width="8" height="86" rx="4" fill="{t["soft"]}" stroke="{t["blue"]}" stroke-width="1.5"/>' for x in (294, 382))
+    return ends + dots, ("@keyframes mv{0%,10%{offset-distance:0}60%,to{offset-distance:100%}}"
+                         ".mv{offset-distance:100%;animation:mv 5s ease-in-out infinite backwards}")
+
+
+def art_rocket(t):
+    stars = "".join(f'<circle cx="{x}" cy="{y}" r="1.5" fill="{t["sub"]}"/>' for x, y in ((300, 48), (322, 84), (384, 60), (376, 104), (306, 116), (390, 30)))
+    return (stars + '<path d="M292 128Q330 122 372 34" fill="none" stroke="%s" stroke-width="1.5" stroke-dasharray="3 5" opacity=".6"/>' % t["sub"]
+            + f'<g class="rk"><g transform="translate(346 84) rotate(26)"><path class="fl" d="M-5 24Q0 46 5 24z" fill="{t["gold"]}"/>'
+            f'<path d="M-8 24V-10Q-8 -26 0 -36Q8 -26 8 -10V24z" fill="{t["soft"]}" stroke="{t["blue"]}" stroke-width="2"/>'
+            f'<path d="M-8 10L-16 26H-8zM8 10L16 26H8z" fill="{t["blue"]}"/><circle cy="-8" r="3.5" fill="{t["blue"]}"/></g></g>',
+            "@keyframes rk{50%{transform:translate(4px,-8px)}}.rk{animation:rk 3s ease-in-out infinite}"
+            "@keyframes fl{50%{transform:scaleY(.6)}}.fl{transform-origin:0 24px;animation:fl .35s ease-in-out infinite}")
+
+
+def art_resumes(t):
+    o, css = "", ""
+    # Rows start in the wrong order, then the best match climbs to the top.
+    for i, (w, move) in enumerate(((84, 56), (66, -28), (48, -28))):
+        y = 44 + i * 28
+        o += (f'<g class="q{i}"><rect x="294" y="{y}" width="98" height="20" rx="5" fill="{t["soft"]}"/>'
+              f'<rect x="294" y="{y}" width="{w}" height="20" rx="5" fill="{t["gold"] if i == 0 else t["blue"]}" opacity="{1 if i == 0 else .75}"/></g>')
+        css += f"@keyframes q{i}{{0%,25%{{transform:translateY({move}px)}}50%,to{{transform:none}}}}.q{i}{{animation:q{i} 5s ease-in-out infinite}}"
+    return o, css
 
 
 CARDS = [
     ("medlabel", "MedLabel", ["Photograph a medicine label and", "get plain-English answers, each", "one cited to FDA label data."],
      "RAG, YOLOv11, ChromaDB", art_medlabel),
+    ("threshold", "Threshold", ["Reads ocean data and counts down", "to the point where a climate", "crisis gets hard to undo."],
+     "2nd in AI/ML at DataHacks 2026", art_threshold),
     ("soma", "SOMA", ["A reinforcement learning agent", "that defends a simulated network", "and bluffs with honeypots."],
      "PPO, game theory, React, D3", art_soma),
     ("vus", "VUS reclassification", ["Sorts a patient's gene variants,", "then forecasts which uncertain", "ones will get a real answer."],
      "CatBoost, FastAPI, React", art_dna),
-    ("threshold", "Threshold", ["Reads ocean data and counts down", "to the point where a climate", "crisis gets hard to undo."],
-     "PyTorch, Snowflake, Next.js", art_threshold),
-    ("volleyball", "Setter Scouter", ["Every set by UCSD's setter on one", "court map. Click a dot and watch", "the clip."],
-     "React, Canvas", art_court),
-    ("swarm", "Active matter", ["300 light-powered particles that", "find each other and start moving", "as a flock."],
-     "Python, physics simulation", art_janus),
+    ("volleyball", "Volleyball scouting", ["Predicts where UCSD's next attack", "goes, and maps every set to the", "clip it came from."],
+     "Neural nets, React, Canvas", art_court),
+    ("portal", "Transfer portal", ["A dashboard for finding and", "comparing volleyball players in", "the NCAA transfer portal."],
+     "Python, web dashboard", art_portal),
+    ("daedalus", "Daedalus", ["Avionics and firmware for a", "student rocket. It launched in", "the California desert."],
+     "ESP32, GPS, C and C++", art_rocket),
+    ("talentlens", "TalentLens", ["Searches a pile of resumes, then", "reranks them so the best match", "for a job comes out on top."],
+     "Hybrid RAG, cross-encoder", art_resumes),
 ]
+
+SMALL = [
+    ("idx", "IDX real estate NLP", ["Early work on making property listings", "searchable in plain language."]),
+    ("swarm", "Active matter", ["300 simulated light-powered particles that", "find each other and move as a flock."]),
+    ("nachos", "Nachos VM", ["Virtual memory for a teaching OS, with lazy", "page allocation and swapping."]),
+    ("malloc", "malloc allocator", ["Best-fit malloc and free in C, merging free", "blocks in both directions."]),
+    ("pish", "pish shell", ["A small UNIX shell built on fork, execvp", "and wait."]),
+    ("watchtower", "WatchTower", ["A dashboard that tracks errors, slowdowns", "and unhappy users."]),
+]
+
+
+def label(title, lines):
+    return f"{title}: {' '.join(lines)}".replace("'", "&#39;")
 
 
 def card(title, lines, stack, art, t):
@@ -199,7 +237,35 @@ def card(title, lines, stack, art, t):
     b = [text(22, 38, title, extra='font-size="17" font-weight="650"')]
     b += [text(22, 62 + i * 19, l, "s") for i, l in enumerate(lines)]
     b.append(text(22, 132, stack, extra=f'font-size="12" style="fill:{t["blue"]}" font-weight="600"'))
-    return svg(410, 154, t, f"{title}: {' '.join(lines)}".replace("'", "&#39;"), "\n".join(b) + a, css)
+    return svg(410, 154, t, label(title, lines), "\n".join(b) + a, css)
+
+
+def small(title, lines, t):
+    b = [f'<rect x="20" y="20" width="3" height="54" rx="1.5" fill="{t["blue"]}"/>',
+         text(36, 33, title, "h")] + [text(36, 53 + i * 18, l, "s") for i, l in enumerate(lines)]
+    return svg(410, 94, t, label(title, lines), "\n".join(b))
+
+
+def hero(t):
+    """IndicatorLab: attention bars, with the week that spikes, above a price line."""
+    lines = ["When a stock suddenly gets attention, does it mean anything?", "It tracks Reddit and Wikipedia next to prices in the US, India",
+             "and Hong Kong, then tests the signal against trading costs", "and random timing."]
+    b = [text(28, 44, "IndicatorLab", extra='font-size="22" font-weight="700"'),
+         f'<rect x="172" y="27" width="96" height="22" rx="11" fill="{t["soft"]}"/>',
+         text(220, 42, "Open source", extra=f'font-size="12" style="fill:{t["blue"]}" font-weight="600"', anchor="middle")]
+    b += [text(28, 74 + i * 20, l, "s", extra='style="font-size:14px"') for i, l in enumerate(lines)]
+    b.append(text(28, 164, "FinBERT, FastAPI, AWS. Benchmark merged into Vibe-Trading.",
+                  extra=f'font-size="12" style="fill:{t["blue"]}" font-weight="600"'))
+    v = [14, 18, 12, 16, 20, 15, 17, 13, 19, 72, 38, 22, 17, 15]
+    for i, n in enumerate(v):
+        x = 500 + i * 21
+        b.append(f'<rect x="{x}" y="{156-n}" width="15" height="{n}" rx="3" fill="{t["gold"] if n == 72 else t["blue"]}" '
+                 f'opacity="{1 if n == 72 else .45}" style="transform-origin:0 156px;animation:pulse 6s {i*.06:.2f}s ease-out infinite backwards"/>')
+    b.append(f'<path class="px" pathLength="1" d="M507 74L528 70L549 76L570 69L591 72L612 66L633 71L654 67L675 68L696 38L717 44L738 40L759 46L780 42" '
+             f'fill="none" stroke="{t["ink"]}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>')
+    css = ("@keyframes pulse{0%{transform:scaleY(0)}14%,to{transform:none}}"
+           "@keyframes px{0%{stroke-dashoffset:1}35%,to{stroke-dashoffset:0}}.px{stroke-dasharray:1;animation:px 6s ease-out infinite}")
+    return svg(824, 186, t, label("IndicatorLab", lines), "\n".join(b), css)
 
 
 def main():
@@ -209,6 +275,9 @@ def main():
             (OUT / f"{name}-{mode}.svg").write_text(fn(st, t))
         for slug, *rest in CARDS:
             (OUT / f"card-{slug}-{mode}.svg").write_text(card(*rest, t))
+        for slug, *rest in SMALL:
+            (OUT / f"card-{slug}-{mode}.svg").write_text(small(*rest, t))
+        (OUT / f"card-indicatorlab-{mode}.svg").write_text(hero(t))
 
 
 if __name__ == "__main__":

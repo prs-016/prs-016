@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="824" height="186" viewBox="0 0 824 186" role="img" aria-label="IndicatorLab: When a stock suddenly gets attention, does it mean anything? It tracks Reddit and Wikipedia next to prices in the US, India and Hong Kong, then tests the signal against trading costs and random timing.">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#f0f6fc}
+.s{fill:#9198a1;font-size:13px}.h{font-size:15px;font-weight:600}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes show{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pulse{0%{transform:scaleY(0)}14%,to{transform:none}}@keyframes px{0%{stroke-dashoffset:1}35%,to{stroke-dashoffset:0}}.px{stroke-dasharray:1;animation:px 6s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="823" height="185" rx="10" fill="#0d1117" stroke="#3d444d"/>
+<text x="28" y="44" class="" font-size="22" font-weight="700">IndicatorLab</text>
+<rect x="172" y="27" width="96" height="22" rx="11" fill="#17303f"/>
+<text x="220" y="42" class="" text-anchor="middle" font-size="12" style="fill:#4b9fd5" font-weight="600">Open source</text>
+<text x="28" y="74" class="s" style="font-size:14px">When a stock suddenly gets attention, does it mean anything?</text>
+<text x="28" y="94" class="s" style="font-size:14px">It tracks Reddit and Wikipedia next to prices in the US, India</text>
+<text x="28" y="114" class="s" style="font-size:14px">and Hong Kong, then tests the signal against trading costs</text>
+<text x="28" y="134" class="s" style="font-size:14px">and random timing.</text>
+<text x="28" y="164" class="" font-size="12" style="fill:#4b9fd5" font-weight="600">FinBERT, FastAPI, AWS. Benchmark merged into Vibe-Trading.</text>
+<rect x="500" y="142" width="15" height="14" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.00s ease-out infinite backwards"/>
+<rect x="521" y="138" width="15" height="18" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.06s ease-out infinite backwards"/>
+<rect x="542" y="144" width="15" height="12" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.12s ease-out infinite backwards"/>
+<rect x="563" y="140" width="15" height="16" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.18s ease-out infinite backwards"/>
+<rect x="584" y="136" width="15" height="20" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.24s ease-out infinite backwards"/>
+<rect x="605" y="141" width="15" height="15" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.30s ease-out infinite backwards"/>
+<rect x="626" y="139" width="15" height="17" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.36s ease-out infinite backwards"/>
+<rect x="647" y="143" width="15" height="13" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.42s ease-out infinite backwards"/>
+<rect x="668" y="137" width="15" height="19" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.48s ease-out infinite backwards"/>
+<rect x="689" y="84" width="15" height="72" rx="3" fill="#ffcd00" opacity="1" style="transform-origin:0 156px;animation:pulse 6s 0.54s ease-out infinite backwards"/>
+<rect x="710" y="118" width="15" height="38" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.60s ease-out infinite backwards"/>
+<rect x="731" y="134" width="15" height="22" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.66s ease-out infinite backwards"/>
+<rect x="752" y="139" width="15" height="17" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.72s ease-out infinite backwards"/>
+<rect x="773" y="141" width="15" height="15" rx="3" fill="#4b9fd5" opacity="0.45" style="transform-origin:0 156px;animation:pulse 6s 0.78s ease-out infinite backwards"/>
+<path class="px" pathLength="1" d="M507 74L528 70L549 76L570 69L591 72L612 66L633 71L654 67L675 68L696 38L717 44L738 40L759 46L780 42" fill="none" stroke="#f0f6fc" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

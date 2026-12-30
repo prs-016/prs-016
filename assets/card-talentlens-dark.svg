@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="154" viewBox="0 0 410 154" role="img" aria-label="TalentLens: Searches a pile of resumes, then reranks them so the best match for a job comes out on top.">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#f0f6fc}
+.s{fill:#9198a1;font-size:13px}.h{font-size:15px;font-weight:600}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes show{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes q0{0%,25%{transform:translateY(56px)}50%,to{transform:none}}.q0{animation:q0 5s ease-in-out infinite}@keyframes q1{0%,25%{transform:translateY(-28px)}50%,to{transform:none}}.q1{animation:q1 5s ease-in-out infinite}@keyframes q2{0%,25%{transform:translateY(-28px)}50%,to{transform:none}}.q2{animation:q2 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="409" height="153" rx="10" fill="#0d1117" stroke="#3d444d"/>
+<text x="22" y="38" class="" font-size="17" font-weight="650">TalentLens</text>
+<text x="22" y="62" class="s" >Searches a pile of resumes, then</text>
+<text x="22" y="81" class="s" >reranks them so the best match</text>
+<text x="22" y="100" class="s" >for a job comes out on top.</text>
+<text x="22" y="132" class="" font-size="12" style="fill:#4b9fd5" font-weight="600">Hybrid RAG, cross-encoder</text><g class="q0"><rect x="294" y="44" width="98" height="20" rx="5" fill="#17303f"/><rect x="294" y="44" width="84" height="20" rx="5" fill="#ffcd00" opacity="1"/></g><g class="q1"><rect x="294" y="72" width="98" height="20" rx="5" fill="#17303f"/><rect x="294" y="72" width="66" height="20" rx="5" fill="#4b9fd5" opacity="0.75"/></g><g class="q2"><rect x="294" y="100" width="98" height="20" rx="5" fill="#17303f"/><rect x="294" y="100" width="48" height="20" rx="5" fill="#4b9fd5" opacity="0.75"/></g>
+</svg>
