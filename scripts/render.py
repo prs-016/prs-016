@@ -163,6 +163,8 @@ def records(st, t):
 
 
 ICONS = {
+    "resume": ("Resume", 106, '<path d="M15 10h8l5 5v13H15z" fill="none" stroke="{blue}" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.500 19h6M18.500 23h6" stroke="{gold}" stroke-width="1.8" stroke-linecap="round"/>'),
+    "vus": ("Try the variant classifier", 214, '<path d="M16 11q0 4 5 8t5 8M26 11q0 4-5 8t-5 8" fill="none" stroke="{blue}" stroke-width="1.8" stroke-linecap="round"/><path d="M17.500 14h7M17.500 24h7" stroke="{gold}" stroke-width="1.8"/>'),
     "linkedin": ("LinkedIn", 112, '<rect x="13" y="11" width="16" height="16" rx="3" fill="{blue}"/><path d="M17 18v6M17 15v.5M21 24v-6M21 21q0-3 2.5-3t2.500 3v3" stroke="{card}" stroke-width="1.8" fill="none"/>'),
     "email": ("Email", 94, '<rect x="13" y="13" width="17" height="12.500" rx="2.500" fill="none" stroke="{blue}" stroke-width="1.8"/><path d="M14 15l7.500 5.500L29 15" fill="none" stroke="{blue}" stroke-width="1.8"/>'),
     "medlabel": ("Try MedLabel", 140, '<g transform="rotate(-45 21 19)"><rect x="12" y="14.500" width="18" height="9" rx="4.500" fill="none" stroke="{blue}" stroke-width="1.8"/><path d="M21 14.500h4.500a4.500 4.500 0 0 1 0 9H21z" fill="{blue}"/></g>'),
@@ -268,10 +270,10 @@ CARDS = [
     ("medlabel", "MedLabel", ["Photograph a medicine label and", "get plain-English answers, each", "one cited to FDA label data."],
      "RAG, YOLOv11, ChromaDB", art_medlabel),
     ("threshold", "Threshold", ["Reads ocean data and counts down", "to the point where a climate", "crisis gets hard to undo."],
-     "2nd in AI/ML at DataHacks 2026", art_threshold),
+     "2nd of 110 in AI/ML at DataHacks 2026", art_threshold),
     ("soma", "SOMA", ["A reinforcement learning agent", "that defends a simulated network", "and bluffs with honeypots."],
      "PPO, game theory, React, D3", art_soma),
-    ("vus", "VUS reclassification", ["Sorts a patient's gene variants,", "then forecasts which uncertain", "ones will get a real answer."],
+    ("vus", "VUS reclassification", ["Forecasts which uncertain gene", "variants will get a real answer.", "Scored all 2.33M in ClinVar."],
      "CatBoost, FastAPI, React", art_dna),
     ("volleyball", "Volleyball scouting", ["Predicts where UCSD's next attack", "goes, and maps every set to the", "clip it came from."],
      "Neural nets, React, Canvas", art_court),
@@ -286,7 +288,7 @@ CARDS = [
 SMALL = [
     ("transport", "Reliable transport", ["A sliding window protocol in C that delivers", "messages intact over a lossy network."]),
     ("router", "Internet router", ["Forwards IP packets in C, with ARP,", "ICMP and longest-prefix matching."]),
-    ("idx", "IDX real estate NLP", ["Early work on making property listings", "searchable in plain language."]),
+    ("idx", "IDX real estate NLP", ["Turns a plain-English home search into SQL,", "and flags listings that break fair housing rules."]),
     ("swarm", "Active matter", ["300 simulated light-powered particles that", "find each other and move as a flock."]),
     ("nachos", "Nachos VM", ["Virtual memory for a teaching OS, with lazy", "page allocation and swapping."]),
     ("malloc", "malloc allocator", ["Best-fit malloc and free in C, merging free", "blocks in both directions."]),
